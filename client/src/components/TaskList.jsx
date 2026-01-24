@@ -1,15 +1,23 @@
 import React, { useState, useEffect } from 'react';
+import { useAuth } from '../contexts/AuthContext';
 
 const TaskList = () => {
-  const [tasks, setTasks] = useState(() => {
-    const saved = localStorage.getItem('vibe-tasks');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const { user } = useAuth();
+  const storageKey = user ? `vibe-tasks-${user.username}` : 'vibe-tasks-guest';
+
+  const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState('');
 
+  // Load tasks whenever the user (storage key) changes
   useEffect(() => {
-    localStorage.setItem('vibe-tasks', JSON.stringify(tasks));
-  }, [tasks]);
+    const saved = localStorage.getItem(storageKey);
+    setTasks(saved ? JSON.parse(saved) : []);
+  }, [storageKey]);
+
+  // Save tasks whenever they change
+  useEffect(() => {
+    localStorage.setItem(storageKey, JSON.stringify(tasks));
+  }, [tasks, storageKey]);
 
   const addTask = (e) => {
     e.preventDefault();
