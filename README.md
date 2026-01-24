@@ -17,7 +17,8 @@ Built for the **SFL Candidate Assessment Task**.
     - 🌧️ **Rain**: Self-hosted loop.
     - ☕ **Cafe**: Self-hosted ambience.
     - 🟤 **Brown Noise**: Synthesized via Web Audio API for deep focus.
-- **Session Goals**: A simple task list to track what you're working on.
+- **User Accounts**: Optional Login/Register to track your personal focus stats over time.
+- **Session Goals**: A simple task list (User-linked) to track what you're working on.
 - **Completion Alarm**: A gentle beep notifies you when your session ends.
 - **Global Focus**: A simulated counter showing the community's total focus time.
 
