@@ -35,7 +35,7 @@ The development process leveraged AI to rapidly scaffold and refine the "vibe", 
 The approach was **"Style-First, Robust-Later"**. We defined the look and feel (CSS variables, layout) first to establish the theme. When technical challenges arose (broken audio links, missing alarms), we pivoted quickly—switching to self-hosted assets and Web Audio API synthesis—demonstrating an agile, problem-solving mindset.
 
 ## S3. Live Application Link
-[Insert your deployment URL here after deploying to Vercel/Render]
+[https://sfl-task.vercel.app/](https://sfl-task.vercel.app/)
 
 ## S4. GitHub Repository Link
 [https://github.com/reyesvicente/SFL-Task](https://github.com/reyesvicente/SFL-Task)
