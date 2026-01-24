@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
 
 const Timer = ({ onComplete }) => {
-  const [minutes, setMinutes] = useState(25);
+  // For testing purposes, default to 1 minute. In prod, change back to 25.
+  const FOCUS_DURATION = 1;
+  const BREAK_DURATION = 1;
+
+  const [minutes, setMinutes] = useState(FOCUS_DURATION);
   const [seconds, setSeconds] = useState(0);
   const [isActive, setIsActive] = useState(false);
   const [mode, setMode] = useState('focus'); // 'focus' or 'break'
@@ -15,11 +19,15 @@ const Timer = ({ onComplete }) => {
           if (minutes === 0) {
             clearInterval(interval);
             setIsActive(false);
-            if (onComplete && mode === 'focus') onComplete(25); // Log session
+            if (onComplete && mode === 'focus') onComplete(FOCUS_DURATION); // Log actual session length
 
             // Play notification sound
-            const audio = new Audio('/sounds/alarm.ogg');
-            audio.play().catch(e => console.log('Alarm play failed:', e));
+            try {
+              const audio = new Audio('/sounds/alarm.ogg');
+              audio.play().catch(e => console.log('Alarm play failed:', e));
+            } catch (err) {
+              console.error("Audio init failed", err);
+            }
 
             return;
           }
@@ -42,26 +50,26 @@ const Timer = ({ onComplete }) => {
 
   const resetTimer = () => {
     setIsActive(false);
-    setMinutes(mode === 'focus' ? 25 : 5);
+    setMinutes(mode === 'focus' ? FOCUS_DURATION : BREAK_DURATION);
     setSeconds(0);
   };
 
   const setFocusMode = () => {
     setMode('focus');
-    setMinutes(25);
+    setMinutes(FOCUS_DURATION);
     setSeconds(0);
     setIsActive(false);
   };
 
   const setBreakMode = () => {
     setMode('break');
-    setMinutes(5);
+    setMinutes(BREAK_DURATION);
     setSeconds(0);
     setIsActive(false);
   };
 
   // Calculate progress for ring
-  const totalSeconds = mode === 'focus' ? 25 * 60 : 5 * 60;
+  const totalSeconds = mode === 'focus' ? FOCUS_DURATION * 60 : BREAK_DURATION * 60;
   const currentSeconds = minutes * 60 + seconds;
   const progress = ((totalSeconds - currentSeconds) / totalSeconds) * 283; // 283 is approx circumference of r=45
 
