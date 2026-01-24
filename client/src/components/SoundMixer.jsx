@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 
 const SoundMixer = () => {
   const [volumes, setVolumes] = useState({
-    rain: 0,
+    rain: 50,
     cafe: 0,
     brownNoise: 0
   });
