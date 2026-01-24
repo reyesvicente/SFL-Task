@@ -10,7 +10,7 @@ export const AuthProvider = ({ children }) => {
   // Initialize auth state
   useEffect(() => {
     if (token) {
-      fetch('http://localhost:3001/api/user/me', {
+      fetch('https://sfl-task.onrender.com/api/user/me', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
         .then(res => {
@@ -26,7 +26,7 @@ export const AuthProvider = ({ children }) => {
   }, [token]);
 
   const login = async (username, password) => {
-    const res = await fetch('http://localhost:3001/api/auth/login', {
+    const res = await fetch('https://sfl-task.onrender.com/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password })
@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const register = async (username, password) => {
-    const res = await fetch('http://localhost:3001/api/auth/register', {
+    const res = await fetch('https://sfl-task.onrender.com/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password })

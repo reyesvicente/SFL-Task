@@ -12,7 +12,7 @@ function App() {
 
   // Fetch initial stats
   useEffect(() => {
-    fetch('http://localhost:3001/api/public-stats')
+    fetch('https://sfl-task.onrender.com/api/public-stats')
       .then(res => res.json())
       .then(data => {
         if (data.totalFocusMinutes) setGlobalStats(data.totalFocusMinutes);
@@ -31,7 +31,7 @@ function App() {
     const headers = { 'Content-Type': 'application/json' };
     if (token) headers['Authorization'] = `Bearer ${token}`;
 
-    fetch('http://localhost:3001/api/focus-session', {
+    fetch('https://sfl-task.onrender.com/api/focus-session', {
       method: 'POST',
       headers,
       body: JSON.stringify({ minutes })
