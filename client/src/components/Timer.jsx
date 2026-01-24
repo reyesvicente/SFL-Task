@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 
 const Timer = ({ onComplete }) => {
   // For testing purposes, default to 1 minute. In prod, change back to 25.
-  const FOCUS_DURATION = 1;
+  const FOCUS_DURATION = 25;
   const BREAK_DURATION = 1;
 
   const [minutes, setMinutes] = useState(FOCUS_DURATION);
