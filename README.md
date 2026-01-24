@@ -2,7 +2,7 @@
 
 > A "vibecoded" productivity app specifically designed to help you enter a flow state through aesthetics and sound.
 
-![Lo-Fi Focus Vibe Preview](https://via.placeholder.com/800x400?text=App+Preview+Placeholder)
+![Lo-Fi Focus Vibe Preview](https://github.com/reyesvicente/SFL-Task/blob/main/client/public/image.png)
 
 ## 🌊 Overview
 
